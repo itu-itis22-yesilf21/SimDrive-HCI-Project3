@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SimDrive prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===================== CAR ===================== -->
+  <section id="car">
+    <div id="windshield">
+      <canvas id="world"></canvas>
+      <div id="vignette"></div>
+      <canvas id="ink"></canvas>
+      <div id="mirror-rear" class="mirror"><div class="mirror-car"></div></div>
+      <div id="hud">
+        <div id="coach" class="glass"></div>
+        <div id="badge"></div>
+        <div id="topinfo"></div>
+        <div id="instr-chip"></div>
+        <div id="instr-msg"></div>
+        <div id="cue"></div>
+        <div id="panel"></div>
+        <div id="dialwrap"><div id="dialcap"></div><svg id="dial" viewBox="0 0 640 345"></svg></div>
+        <div id="speedo"></div>
+        <div id="hazard-banner"><span>HAZARD AHEAD</span><small>Sent by your instructor</small></div>
+        <div id="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/></svg><div>Keep holding to exit</div></div>
+        <div id="toast"></div>
+        <div id="fade"></div>
+        <div id="helpbar"></div>
+      </div>
+      <div id="mirror-l" class="mirror side"></div>
+      <div id="mirror-r" class="mirror side"></div>
+    </div>
+
+    <div id="dash">
+      <div class="dgroup" id="g-wheel">
+        <div class="ctl stalk" id="ind-l" data-act="indL"><span class="arrow">&#9664;</span><span>Left indicator</span><kbd>Q</kbd></div>
+        <div id="wheel-wrap">
+          <svg id="wheel" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" class="rim"/>
+            <circle cx="100" cy="100" r="74" class="rim-in"/>
+            <path d="M28 108 L76 100 L100 136 L124 100 L172 108" class="spoke"/>
+            <circle cx="100" cy="100" r="24" class="hub"/>
+            <rect x="94" y="10" width="12" height="16" rx="3" class="mark"/>
+          </svg>
+          <div class="ctl-label">Steering wheel <kbd>&larr;</kbd><kbd>&rarr;</kbd> or drag it</div>
+        </div>
+        <div class="ctl stalk" id="ind-r" data-act="indR"><span>Right indicator</span><kbd>E</kbd><span class="arrow">&#9654;</span></div>
+      </div>
+
+      <div class="dgroup" id="g-center">
+        <div class="ctl" id="hazard-btn" data-act="hazard">
+          <svg viewBox="0 0 40 36"><path d="M20 3 L37 33 H3 Z"/><path d="M20 12 L29 28 H11 Z" class="in"/></svg>
+          <span>Hazard button <kbd>H</kbd></span>
+        </div>
+        <div id="touch"></div>
+        <div class="ctl-label touch-label">Centre touchscreen (mouse)</div>
+      </div>
+
+      <div class="dgroup" id="g-right">
+        <div class="ctl small" id="mirror-btn" data-act="mirror"><span>Look in mirror</span><kbd>M</kbd></div>
+        <div class="ctl small" id="gear-btn" data-act="gear"><span>Gear <b id="gear-val">P</b></span><kbd>G</kbd></div>
+        <div class="ctl small" id="hb-btn" data-act="handbrake"><span>Handbrake <b id="hb-val">ON</b></span><kbd>B</kbd></div>
+      </div>
+
+      <div class="dgroup" id="g-pedals">
+        <div class="pedal" id="gas" data-act="gas"><span>Gas</span><kbd>&uarr;</kbd></div>
+        <div class="pedal brake" id="brake" data-act="brake"><span>Brake</span><kbd>Space</kbd></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHONE ===================== -->
+  <aside id="phone-col">
+    <div id="phone-tabs">
+      <div class="ptab active" data-role="driver">Your phone</div>
+      <div class="ptab" data-role="instructor">Instructor's phone</div>
+    </div>
+    <div id="phone">
+      <div class="notch"></div>
+      <div id="phone-status"><span>18:04</span><span>&#9679;&#9679;&#9679; 82%</span></div>
+      <div id="phone-screen"></div>
+      <div id="phone-sheet"></div>
+    </div>
+    <div id="legend">
+      <b>Car controls in this prototype</b>
+      <div><kbd>&larr;</kbd><kbd>&rarr;</kbd> steering wheel (or drag it)</div>
+      <div><kbd>Space</kbd> brake pedal &nbsp; <kbd>&uarr;</kbd> gas pedal</div>
+      <div><kbd>Q</kbd> left indicator &nbsp; <kbd>E</kbd> right indicator</div>
+      <div><kbd>H</kbd> hazard button &nbsp; <kbd>M</kbd> look in mirror</div>
+      <div>Mouse: centre touchscreen and phone</div>
+    </div>
+  </aside>
+
+  <!-- ===================== TEST PANEL (facilitator only) ===================== -->
+  <div id="testpanel" class="hidden">
+    <div class="tp-head"><b>Test panel</b><span>for the test team only &middot; press <kbd>`</kbd> to hide</span></div>
+    <div class="tp-row">
+      <label>Participant <input id="tp-pid" placeholder="U1" size="4"></label>
+      <label>Session <select id="tp-type"><option>Pilot</option><option selected>Test</option></select></label>
+      <label class="cb"><input type="checkbox" id="tp-hideinstr" checked> Hide instructor's phone</label>
+    </div>
+    <div class="tp-row tp-tasks">
+      <button data-task="T1">T1 Start, drive, exit</button>
+      <button data-task="T2">T2 Test route, night, rain</button>
+      <button data-task="T3">T3 Worst mistake replay</button>
+      <button data-task="T4">T4 Instructor and hazard</button>
+    </div>
+    <div id="tp-status">No task running. Pick a task to set the prototype to its start state.</div>
+    <div class="tp-row">
+      <button id="tp-start" class="primary">Start timer</button>
+      <button id="tp-help">+1 needed help</button>
+      <button id="tp-giveup">Gave up</button>
+      <button id="tp-end">End task (done)</button>
+      <button id="tp-hazard">Send hazard now</button>
+    </div>
+    <div class="tp-row" id="tp-est-row">
+      <label>Participant's estimate <input id="tp-est" type="number" min="0" style="width:70px"> s</label>
+      <button id="tp-save" class="primary">Save row</button>
+    </div>
+    <textarea id="tp-notes" placeholder="Notes: what they said, where they got stuck"></textarea>
+    <div id="tp-tablewrap"><table id="tp-table"></table></div>
+    <div class="tp-row">
+      <button id="tp-dl">Download results CSV</button>
+      <button id="tp-dle">Download event log CSV</button>
+      <button id="tp-clear">Clear all</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
