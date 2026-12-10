@@ -18,6 +18,10 @@ hand-in: the redesigned prototype and the report.
 
 ## Run the prototype
 
+**Try it online:** https://itu-itis22-yesilf21.github.io/SimDrive-HCI-Project3/prototype/ (press F11 for full screen).
+
+Or run it from a download:
+
 1. Download this repository (green **Code** button, then **Download ZIP**) and unzip it.
 2. Open `prototype/index.html` in Chrome, Edge or Firefox.
 3. Press F11 for full screen. The page scales to fit.
