@@ -93,7 +93,7 @@ add(
     ['Members', 'Emre Saraç - 504261538\nFurkan Bilal Yeşil - 504261567'],
     ['Instructor', 'Dr. Gökhan İnce'],
     ['Prototype', 'Runs in a web browser. Open prototype/index.html (see Appendix A)'],
-    ['Code online', '==GitHub link: add before handing in=='],
+    ['Code online', 'https://github.com/itu-itis22-yesilf21/SimDrive-HCI-Project3'],
   ], [2400, 6960]),
   new Paragraph({ children: [new TextRun({ text: 'Table of contents', bold: true })], spacing: { before: 280, after: 80 } }),
   new TableOfContents('Table of contents', { hyperlink: true, headingStyleRange: '1-2' }),
@@ -353,7 +353,7 @@ add(
 // ---------------------------------------------------------------- appendix
 add(
   H1('Appendix A — Running the prototype'),
-  P('The prototype is in the prototype folder that we hand in with this report ==and on GitHub (add the link)==.'),
+  P('The prototype is in the prototype folder that we hand in with this report and on GitHub: https://github.com/itu-itis22-yesilf21/SimDrive-HCI-Project3 (open prototype/index.html after downloading).'),
   N('Open index.html in a browser (we used Chrome). Nothing needs to be installed and it works offline. If the browser blocks local files, run "python -m http.server 8000" in the folder and open http://localhost:8000.', 'num3'),
   N('Make the window full screen. The page scales itself to fit.', 'num3'),
   N('Use the keys in Table 8 and the mouse.', 'num3'),
